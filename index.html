@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Einkorn Bonus PDF Series · Index</title>
+<style>
+/* ============================================================
+   FRESH-MILLED EINKORN — Shared Brand System
+   Bonus PDF series · Nora Ellington
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Lato:wght@300;400;700;900&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root{
+  /* Cover palette */
+  --orange:        #E8761F;
+  --orange-deep:   #C95E10;
+  --orange-soft:   #F5C28B;
+  --brown:         #4E3B2C;
+  --brown-deep:    #2C2118;
+  --brown-warm:    #6B5340;
+  --green:         #62832D;
+  --green-deep:    #4A6420;
+  --green-soft:    #C5D39E;
+  --cream:         #F8F2E6;
+  --cream-deep:    #EDE2CB;
+  --paper:         #FBF7EE;
+  --white:         #ffffff;
+  --ink:           #2C2118;
+
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans:  'Lato', -apple-system, sans-serif;
+  --display: 'Oswald', 'Arial Narrow', sans-serif;
+  --hand:  'Caveat', cursive;
+  --mono:  'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Reset */
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+img{ max-width:100%; display:block; }
+
+/* Print-ready page */
+body{
+  background: #E8E2D4;
+  font-family: var(--sans);
+  color: var(--ink);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page{
+  width: 8.5in;
+  height: 11in;
+  margin: 24px auto;
+  background: var(--paper);
+  box-shadow: 0 20px 60px -20px rgba(44,33,24,0.35), 0 4px 12px rgba(0,0,0,0.05);
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+}
+
+@media print{
+  body{ background: #fff; }
+  .page{ margin:0; box-shadow:none; }
+  @page{ size: 8.5in 11in; margin:0; }
+}
+
+/* Common footer used across all bonuses (variants override the look) */
+.brand-footer{
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 0.28in 0.5in;
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-footer .mark{
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Cover-style ribbon banner — recurring brand motif */
+.ribbon{
+  display: inline-block;
+  position: relative;
+  background: var(--orange);
+  color: #fff;
+  padding: 6px 16px 7px;
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 11pt;
+  white-space: nowrap;
+}
+.ribbon::after{
+  content:'';
+  position: absolute;
+  right: -10px; top: 0; bottom: 0;
+  width: 12px;
+  background: var(--orange);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.ribbon.green{ background: var(--green); }
+.ribbon.green::after{ background: var(--green); }
+.ribbon.brown{ background: var(--brown); }
+.ribbon.brown::after{ background: var(--brown); }
+
+/* Cover-style sunburst badge */
+.badge-burst{
+  display: inline-grid;
+  place-items: center;
+  width: 110px;
+  height: 110px;
+  background:
+    conic-gradient(from 0deg, var(--green) 0 11.25deg, transparent 11.25deg 22.5deg) ,
+    var(--green);
+  -webkit-mask: radial-gradient(circle, #000 50%, transparent 51%), conic-gradient(from 11.25deg, #000 0 11.25deg, transparent 11.25deg 22.5deg);
+  border-radius: 50%;
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1;
+}
+
+/* Simpler scalloped badge using radial gradients */
+.scallop{
+  --bg: var(--green);
+  width: 120px; height: 120px;
+  background:
+    radial-gradient(circle at 50% 50%, var(--bg) 49.5%, transparent 50%);
+  position: relative;
+  display: grid; place-items: center;
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+}
+.scallop::before{
+  content:'';
+  position: absolute; inset: -8px;
+  background:
+    radial-gradient(circle at 50% 0%, var(--bg) 9px, transparent 9.5px) center / 24px 24px repeat-x,
+    radial-gradient(circle at 50% 100%, var(--bg) 9px, transparent 9.5px) center / 24px 24px repeat-x,
+    radial-gradient(circle at 0% 50%, var(--bg) 9px, transparent 9.5px) center / 24px 24px repeat-y,
+    radial-gradient(circle at 100% 50%, var(--bg) 9px, transparent 9.5px) center / 24px 24px repeat-y;
+  z-index: -1;
+}
+
+/* Common type helpers */
+.upper{ text-transform: uppercase; letter-spacing: 0.08em; }
+.tight{ letter-spacing: -0.01em; }
+.mono{ font-family: var(--mono); }
+.disp{ font-family: var(--display); }
+.italic-serif{ font-family: var(--serif); font-style: italic; }
+.serif{ font-family: var(--serif); }
+
+/* Subtle paper texture (optional, kept light) */
+.paper-grain{
+  background-image:
+    radial-gradient(rgba(76,59,44,0.025) 1px, transparent 1.4px);
+  background-size: 4px 4px;
+}
+
+</style>
+<style>
+  body{
+    background: #E8DFCB;
+    background-image: radial-gradient(rgba(76,59,44,0.04) 1px, transparent 1.4px);
+    background-size: 5px 5px;
+    min-height: 100vh;
+  }
+  .wrap{
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 56px 32px 80px;
+  }
+
+  .masthead{
+    border-bottom: 4px double var(--brown-deep);
+    padding-bottom: 22px;
+    margin-bottom: 36px;
+  }
+  .masthead .top{
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 10pt;
+    color: var(--brown-warm);
+    border-bottom: 1px solid rgba(76,59,44,0.4);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .masthead .top .vol{ color: var(--orange-deep); font-weight: 600; }
+  .masthead h1{
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 76pt;
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: var(--brown-deep);
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+  .masthead h1 .ital{
+    display: block;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 28pt;
+    text-transform: none;
+    color: var(--orange-deep);
+    letter-spacing: 0;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .masthead h1 .orange{ color: var(--orange); }
+  .masthead .strap{
+    text-align: center;
+    margin-top: 14px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16pt;
+    color: var(--brown-warm);
+  }
+
+  .grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .card{
+    text-decoration: none;
+    color: inherit;
+    background: var(--paper);
+    border: 1.5px solid var(--brown-deep);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -16px rgba(44,33,24,0.45);
+  }
+
+  .card .swatch{
+    height: 200px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 22px;
+    color: #fff;
+    font-family: var(--display);
+    overflow: hidden;
+  }
+  .card .swatch .num{
+    font-size: 56pt;
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+  }
+  .card .swatch .num .small{
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 16pt;
+    text-transform: none;
+    letter-spacing: 0;
+    color: rgba(255,255,255,0.85);
+    display: block;
+    line-height: 1;
+    margin-bottom: -2px;
+  }
+  .card .swatch .corner{
+    position: absolute;
+    top: 14px; right: 18px;
+    font-family: var(--mono);
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: rgba(255,255,255,0.7);
+  }
+  .card .swatch .ttl{
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 17pt;
+    line-height: 1.04;
+    letter-spacing: 0.01em;
+  }
+
+  /* per-card color schemes (mirror each bonus) */
+  .card.b1 .swatch{ background: linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%); }
+  .card.b2 .swatch{ background: linear-gradient(135deg, var(--green) 0%, var(--green-deep) 100%); }
+  .card.b3 .swatch{ background: linear-gradient(135deg, var(--brown-warm) 0%, var(--brown-deep) 100%); }
+  .card.b4 .swatch{ background: var(--paper); color: var(--brown-deep); border-bottom: 1.5px solid var(--brown-deep); }
+  .card.b4 .swatch::before{
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 12px 12px, rgba(232,118,31,0.22) 3px, transparent 3.4px);
+    background-size: 36px 36px;
+    pointer-events: none;
+  }
+  .card.b4 .swatch *{ position: relative; z-index: 1; }
+  .card.b4 .swatch .corner{ color: var(--brown-warm); }
+  .card.b5 .swatch{
+    background: var(--brown-deep);
+    color: var(--cream);
+  }
+  .card.b5 .swatch::before{
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(115deg, transparent 0 18px, rgba(232,118,31,0.18) 18px 19px),
+      repeating-linear-gradient(70deg, transparent 0 22px, rgba(98,131,45,0.18) 22px 23px);
+  }
+  .card.b5 .swatch *{ position: relative; z-index: 1; }
+  .card.b6 .swatch{
+    background: var(--paper);
+    color: var(--brown-deep);
+    border-bottom: 1.5px solid var(--brown-deep);
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    padding: 0;
+  }
+  .card.b6 .swatch .stripe{
+    background: var(--orange);
+    color: #fff;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-size: 10pt;
+    display: grid;
+    place-items: center;
+  }
+  .card.b6 .swatch .inner{
+    padding: 18px 22px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .card.b6 .swatch .corner{ position: static; color: var(--brown-warm); margin-bottom: 8px; }
+
+  .card .meta{
+    padding: 18px 22px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card .meta .label{
+    font-family: var(--display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 9pt;
+    color: var(--orange-deep);
+  }
+  .card .meta h2{
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 18pt;
+    line-height: 1;
+    color: var(--brown-deep);
+    letter-spacing: 0.01em;
+  }
+  .card .meta .ital{
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--brown-warm);
+    font-size: 12pt;
+    line-height: 1.35;
+  }
+  .card .meta p{
+    margin: 4px 0 0;
+    font-size: 9.5pt;
+    line-height: 1.5;
+    color: var(--brown-warm);
+  }
+  .card .meta .open{
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(76,59,44,0.35);
+    font-family: var(--mono);
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--orange-deep);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* per-card chip colors */
+  .card.b2 .meta .label{ color: var(--green-deep); }
+  .card.b3 .meta .label{ color: var(--brown-warm); }
+  .card.b5 .meta .label{ color: var(--green-deep); }
+
+  .footer{
+    margin-top: 50px;
+    text-align: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 12pt;
+    color: var(--brown-warm);
+  }
+  .footer b{
+    font-family: var(--display);
+    font-style: normal;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--brown-deep);
+    margin-right: 8px;
+  }
+
+  @media (max-width: 980px){
+    .grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px){
+    .grid{ grid-template-columns: 1fr; }
+    .masthead h1{ font-size: 44pt; }
+  }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <header class="masthead">
+    <div class="top">
+      <span class="vol">The Companion Series · 2026</span>
+      <span>Six Free Bonuses</span>
+      <span>For book owners only</span>
+    </div>
+    <h1>
+      <span class="ital">— Six free companions to —</span>
+      The <span class="orange">Fresh-Milled</span> Einkorn<br />
+      Flour Cookbook
+    </h1>
+    <p class="strap">Each bonus carries the same brand DNA — and explores it in its own direction.</p>
+  </header>
+
+  <section class="grid">
+
+    <a class="card b1" href="bonus-1-troubleshooting.html">
+      <div class="swatch">
+        <span class="corner">Bonus · 01</span>
+        <div class="num"><span class="small">No. one</span>01</div>
+        <div class="ttl">Visual Troubleshooting Guide</div>
+      </div>
+      <div class="meta">
+        <span class="label">Reference Card · Orange &amp; Brown</span>
+        <h2>When Something Goes Wrong</h2>
+        <div class="ital">10 problems → 10 fixes, with cause &amp; cure on a single page.</div>
+        <p>Problem cards with oversized numerals, alert ribbon, and a final quick-glance table.</p>
+        <div class="open"><span>Open Bonus 01 →</span><span>2 pages</span></div>
+      </div>
+    </a>
+
+    <a class="card b2" href="bonus-2-meal-plan.html">
+      <div class="swatch">
+        <span class="corner">Bonus · 02</span>
+        <div class="num"><span class="small">No. two</span>02</div>
+        <div class="ttl">4-Week Einkorn Meal Plan</div>
+      </div>
+      <div class="meta">
+        <span class="label">Weekly Plan · Green Field</span>
+        <h2>From First Pancake to Habit</h2>
+        <div class="ital">A four-week calendar that builds the habit, week by week.</div>
+        <p>Four weekly tables, milling tips, and a check-list of equipment to get started.</p>
+        <div class="open"><span>Open Bonus 02 →</span><span>2 pages</span></div>
+      </div>
+    </a>
+
+    <a class="card b3" href="bonus-3-cheat-sheet.html">
+      <div class="swatch">
+        <span class="corner">Bonus · 03</span>
+        <div class="num"><span class="small">No. three</span>03</div>
+        <div class="ttl">Conversion Cheat Sheet</div>
+      </div>
+      <div class="meta">
+        <span class="label">Pocket Reference · Newspaper Style</span>
+        <h2>Every Swap, Every Measurement</h2>
+        <div class="ital">The pocket almanac for every conversion, from AP to fresh-milled.</div>
+        <p>Newspaper-style masthead with dense reference tables and a "don't substitute" list.</p>
+        <div class="open"><span>Open Bonus 03 →</span><span>2 pages</span></div>
+      </div>
+    </a>
+
+    <a class="card b4" href="bonus-4-kid-recipes.html">
+      <div class="swatch">
+        <span class="corner">Bonus · 04</span>
+        <div class="num"><span class="small">No. four</span>04</div>
+        <div class="ttl">Kid-Approved Recipes</div>
+      </div>
+      <div class="meta">
+        <span class="label">For Families · Playful Cards</span>
+        <h2>Six Recipes Kids Ask For</h2>
+        <div class="ital">Rounded recipe cards, handwritten accents, jobs by age.</div>
+        <p>Polka-dot paper feel with cream cards, badge numerals, and a "kids can help" callout.</p>
+        <div class="open"><span>Open Bonus 04 →</span><span>2 pages</span></div>
+      </div>
+    </a>
+
+    <a class="card b5" href="bonus-5-mill-guide.html">
+      <div class="swatch">
+        <span class="corner">Bonus · 05</span>
+        <div class="num"><span class="small">No. five</span>05</div>
+        <div class="ttl">Grain Mill Buyer's Guide</div>
+      </div>
+      <div class="meta">
+        <span class="label">Equipment Review · Editorial</span>
+        <h2>9 Mills Tested · One Editor's Pick</h2>
+        <div class="ital">Magazine-style review with pros, cons, and an explicit recommendation.</div>
+        <p>Dark editorial cover, drop-cap lede, side-by-side comparison and budget tiers.</p>
+        <div class="open"><span>Open Bonus 05 →</span><span>2 pages</span></div>
+      </div>
+    </a>
+
+    <a class="card b6" href="bonus-6-masterclass.html">
+      <div class="swatch">
+        <div class="stripe">Bonus 06 · Workbook</div>
+        <div class="inner">
+          <span class="corner">7 modules · 7 actions</span>
+          <div class="num"><span class="small">No. six</span>06</div>
+          <div class="ttl">The Masterclass Workbook</div>
+        </div>
+      </div>
+      <div class="meta">
+        <span class="label">Workbook · Structured</span>
+        <h2>From First Mill to Weekly Habit</h2>
+        <div class="ital">Seven modules. Seven action steps. One confident baker.</div>
+        <p>Vertical orange stripe, numbered modules with check-boxes, kitchen quick reference.</p>
+        <div class="open"><span>Open Bonus 06 →</span><span>2 pages</span></div>
+      </div>
+    </a>
+
+  </section>
+
+  <div class="footer">
+    <b>The system —</b>
+    Oswald display + Playfair Display italic accents + Lato body.
+    Same palette as the cover: orange, brown, green &amp; cream.
+    Each bonus carries the family — and pushes one dimension of it forward.
+  </div>
+
+</main>
+
+</body>
+</html>
